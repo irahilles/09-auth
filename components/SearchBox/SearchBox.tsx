@@ -7,10 +7,10 @@ interface SearchBoxProps{
 export default function SearchBox({onSearchChange}:SearchBoxProps) {
     return (
         <input
-className={css.input}
-type="text"
-placeholder="Search notes"
-onChange={(e)=>{onSearchChange(e.target.value)}}
- />
+   className={css.input}
+   type="text"
+   placeholder="Search notes"
+   onChange={(e)=>{onSearchChange(e.target.value)}}
+        />
     )
 }

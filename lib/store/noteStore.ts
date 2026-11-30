@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { InitialValuesProps } from '../api';
+import { InitialValuesProps } from '../api/clientApi';
 import { persist } from 'zustand/middleware';
 
 const initialDraft: InitialValuesProps = {

@@ -1,4 +1,4 @@
-
+import AuthNavigation from '../AuthNavigation/AuthNavigation';
 import css from './Header.module.css';
 import Link from 'next/link';
 
@@ -16,6 +16,7 @@ const Header = () => {
           <li className={css.navigationItem}>
             <Link className={css.navigationLink} href="/notes/filter/all">Notes</Link>
           </li>
+          <AuthNavigation/>
         </ul>
       </nav>
     </header>

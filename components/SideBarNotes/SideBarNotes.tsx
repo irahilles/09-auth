@@ -1,4 +1,5 @@
 import css from './SideBarNotes.module.css';
+import Link from 'next/link';
 
 const tags = ['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'];
 
@@ -6,9 +7,9 @@ export default function SideBarNotes() {
   return (
     <ul className={css.menuList}>
       <li className={css.menuItem}>
-        <a href="/notes/filter/all" className={css.menuLink}>
+        <Link href="/notes/filter/all" className={css.menuLink}>
           All notes
-        </a>
+        </Link>
       </li>
 
       {tags.map((tag) => (

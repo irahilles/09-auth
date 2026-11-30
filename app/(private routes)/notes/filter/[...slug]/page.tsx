@@ -1,7 +1,7 @@
 import Notes from "./Notes.client";
 import { Metadata } from 'next';
 import { QueryClient, HydrationBoundary, dehydrate } from "@tanstack/react-query";
-import { fetchNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api/serverApi";
 
 type NotesPageProps = {
   params: Promise<{ slug: string[] }>;
