@@ -1,4 +1,3 @@
-import { NoteTag } from '@/types/note';
 import { create } from 'zustand';
 import { InitialValuesProps } from '../api';
 import { persist } from 'zustand/middleware';
