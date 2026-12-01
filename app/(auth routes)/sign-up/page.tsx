@@ -1,7 +1,7 @@
 'use client'
 
 import css from './SignUpPage.module.css';
-import register from '@/lib/api/clientApi';
+import { register } from '@/lib/api/clientApi';
 import { useRouter } from "next/navigation";
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';

@@ -48,7 +48,35 @@ interface RegisterRequest {
   password: string;
 }
 
-export default async function register(values: RegisterRequest):Promise<User> {
+export async function register(values: RegisterRequest):Promise<User> {
     const response = await api.post<User>("/auth/register", values);
     return response.data;
+}
+
+export async function getMe(): Promise<User> {
+  const response = await api.get<User>("/users/me");
+  return response.data;
+}
+
+interface CheckSessionResponse {
+  success: boolean;
+}
+
+export async function checkSession(): Promise<boolean> {
+    const response = await api.get<CheckSessionResponse>("/auth/session");
+    return response.data.success;
+}
+
+export async function logout(): Promise<void> {
+    await api.post('/auth/logout');
+}
+
+interface LoginValues {
+  email: string;
+  password: string;
+}
+
+export async function login(values: LoginValues): Promise<User> {
+  const response = await api.post<User>("/auth/login", values);
+  return response.data;
 }
