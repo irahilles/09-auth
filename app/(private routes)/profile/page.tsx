@@ -1,22 +1,29 @@
 import { Metadata } from 'next';
 import css from './ProfilePage.module.css';
-import Image from 'next/image';
 import Link from 'next/link';
 import { getMe } from '@/lib/api/serverApi';
 import AvatarPicker from '@/components/AvatarPicker/AvatarPicker';
 
 export async function generateMetadata(): Promise<Metadata> {
   const user = await getMe();
+
   return {
     title: `Profile ${user.username}`,
     description: `User ${user.username} profile page`,
     openGraph: {
+      type: "profile",
+      url: "https://09-auth-lime-omega.vercel.app/",
       title: `Profile ${user.username}`,
-      description: `User ${user.username} profile page`,
+      description: "Profile page",
+      images: [
+        {
+          url: user.avatar,
+          alt: `${user.username}'s avatar`,
+        },
+      ],
     },
   };
 }
-
 const Profile = async () => {
 const user = await getMe();
     return (
