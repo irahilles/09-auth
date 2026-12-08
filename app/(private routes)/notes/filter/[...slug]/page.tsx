@@ -10,7 +10,7 @@ type NotesPageProps = {
 export async function generateMetadata({ params }: NotesPageProps): Promise<Metadata> {
   const { slug } = await params;
   const tag = slug[0] === 'all' ? undefined : slug[0]; 
-  const pageUrl = `https://08-zustand-coral-psi.vercel.app/notes/${slug.join("/")}`;
+  const pageUrl = `https://09-auth-lime-omega.vercel.app/notes/${slug.join("/")}`;
   return {
     title: tag ? `Notes - ${tag} | NoteHub` : "All notes | NoteHub",
     description: tag ? `Notes filtered by ${tag}.` : "Browse all notes.",
