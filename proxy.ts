@@ -73,7 +73,7 @@ export const config = {
   matcher: [
     "/profile/:path*",
     "/notes/:path*",
-    "/sign-in/:path*",
-    "/sign-up/:path*",
+    "/sign-in",
+    "/sign-up",
   ],
 };
