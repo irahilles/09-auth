@@ -1,8 +1,9 @@
 import { api } from "./api";
 import type { Note } from "@/types/note";
 import { User } from "@/types/user";
-import { cookies } from "next/headers";
+import { cookies} from "next/headers";
 import { cache } from "react";
+import type { AxiosResponse } from "axios";
 
 interface FetchNotesProps{
     notes: Note[];
@@ -44,3 +45,16 @@ export const getMe = cache(async (): Promise<User> => {
 
   return response.data;
 });
+
+interface CheckSessionResponse {
+  success: boolean;
+}
+
+export async function checkSession(): Promise<AxiosResponse<CheckSessionResponse>> {
+  const cookieStore = await cookies();
+  return api.get<CheckSessionResponse>("/auth/session", {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
+}

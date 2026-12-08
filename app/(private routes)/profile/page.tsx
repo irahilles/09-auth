@@ -3,10 +3,10 @@ import css from './ProfilePage.module.css';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getMe } from '@/lib/api/serverApi';
+import AvatarPicker from '@/components/AvatarPicker/AvatarPicker';
 
 export async function generateMetadata(): Promise<Metadata> {
   const user = await getMe();
-
   return {
     title: `Profile ${user.username}`,
     description: `User ${user.username} profile page`,
@@ -29,20 +29,14 @@ const user = await getMe();
 	     </Link>
 	   </div>
      <div className={css.avatarWrapper}>
-      <Image
-        src="user_avatar"
-        alt="User Avatar"
-        width={120}
-        height={120}
-        className={css.avatar}
-      />
+          <AvatarPicker avatar={user.avatar} />
     </div>
     <div className={css.profileInfo}>
       <p>
-        Username: `${user.username}`
+        Username: {user.username}
       </p>
       <p>
-        Email: `${user.email}`
+        Email: {user.email}
       </p>
     </div>
   </div>

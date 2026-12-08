@@ -80,3 +80,11 @@ export async function login(values: LoginValues): Promise<User> {
   const response = await api.post<User>("/auth/login", values);
   return response.data;
 }
+export type UpdateMeValues = Partial<
+  Pick<User, "email" | "username" | "avatar">
+>;
+
+export async function updateMe(values: UpdateMeValues): Promise<User> {
+  const response = await api.patch<User>("/users/me", values);
+  return response.data;
+}
