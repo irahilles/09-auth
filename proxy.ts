@@ -46,7 +46,6 @@ export async function proxy(request: NextRequest) {
           const { name, value, ...options } = parseSetCookie(cookieHeader);
 
           if (value) {
-            request.cookies.set(name, value);
             response.cookies.set(name, value, options);
           }
         }
@@ -54,7 +53,7 @@ export async function proxy(request: NextRequest) {
         return response;
       }
     } catch {
-      // The session could not be refreshed; handle the route below.
+
     }
   }
 
